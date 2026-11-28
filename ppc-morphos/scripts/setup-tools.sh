@@ -21,6 +21,7 @@ PACKAGES="\
 	cvs \
 	flawfinder \
 	flex \
+  gcc-multilib \
 	gettext \
 	git \
 	gperf \
