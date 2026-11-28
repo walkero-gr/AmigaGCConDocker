@@ -8,7 +8,7 @@ ARCH=ppc-morphos
 GCC?=11
 
 # Release version
-REL?=1.1.0
+REL?=1.2.0
 
 # GCC base image version to use
 BASE_VER?=1.0.0

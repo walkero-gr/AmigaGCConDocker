@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Added luajit v2.1
+- Added harfbuzz v14.6.0
 
 ### Updated
 
