@@ -1,6 +1,16 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [unreleased] - future
+
+### Added
+
+- Added luajit v2.1
+
+### Updated
+
+- Updated SDL3 to v3.4.18
+
 ## [1.1.0] - 2026-09-05
 
 ### Changed

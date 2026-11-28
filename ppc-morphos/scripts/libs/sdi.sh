@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# 
+#
 set -e
 
 echo -e "${CCPINK}${CCBOLD}\n---> Install SDI ${CCEND}";

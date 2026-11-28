@@ -1,9 +1,16 @@
 #!/usr/bin/bash
-# 
+#
 set -e
 
 echo -e "${CCPINK}${CCBOLD}\n---> Install uchardet ${CCEND}";
-	curl --retry 5 --retry-delay 2 --retry-connrefused -fsSL "https://github.com/walkero-gr/morphos-libs/raw/main/uchardet/uchardet-v0.0.8.lha" -o /tmp/uchardet.lha && \
-		lha -xfq2 uchardet.lha && \
-		cp -r ./uchardet-v0.0.8/SDK/* /gg/ && \
-		rm -rf /tmp/*;
+  if [ -f /opt/morphos-libs/uchardet/uchardet-v0.0.8.lha ]; then
+    echo -e "${CCGREEN}${CCBOLD}uchardet-v0.0.8.lha found locally. Skipping download. ${CCEND}"
+    cp /opt/morphos-libs/uchardet/uchardet-v0.0.8.lha /tmp/uchardet.lha
+  else
+    echo -e "${CCYELLOW}${CCBOLD}uchardet-v0.0.8.lha not found locally. Downloading. ${CCEND}"
+    curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "https://github.com/walkero-gr/morphos-libs/raw/main/uchardet/uchardet-v0.0.8.lha" -o /tmp/uchardet.lha
+  fi
+
+  lha -xfq2 uchardet.lha && \
+  cp -r ./uchardet-v0.0.8/SDK/* /gg/ && \
+  rm -rf /tmp/*;

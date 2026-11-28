@@ -13,6 +13,9 @@ apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*;
 
 mkdir -p /gg/os-include/mui/
 
+echo -e "${CCPINK}${CCBOLD}\n---> Clone morphos libs-ports ${CCEND}";
+git clone https://github.com/walkero-gr/morphos-libs.git /opt/morphos-libs
+
 cd /tmp
 echo -e "${CCPINK}${CCBOLD}\n---> Install libraries ${CCEND}";
 find /scripts/libs -type f -name '*.sh' | sort | while read i; do

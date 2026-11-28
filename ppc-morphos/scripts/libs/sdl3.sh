@@ -10,7 +10,7 @@ set -e
 
 
 echo -e "${CCPINK}${CCBOLD}\n---> Install SDL3 SDK ${CCEND}";
-	curl --retry 5 --retry-delay 2 --retry-connrefused -fsSL "https://www.morphos-storage.net/dl.php?id=2467903" -o /tmp/SDL3.lha && \
+	curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "https://www.morphos-storage.net/dl.php?id=2468189" -o /tmp/SDL3.lha && \
 		lha -xfq2 SDL3.lha && \
-		cp -r ./SDL3/SDK/* /gg/ && \
+		cp -r ./SDL_3.4.18_Libraries/SDK/* /gg/ && \
 		rm -rf /tmp/*;
