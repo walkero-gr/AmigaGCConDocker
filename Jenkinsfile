@@ -345,7 +345,39 @@ pipeline {
 
 			}
 		}
-		stage('ppc-morphos') {
+
+		stage('build-ppc-morphos-sdk-image') {
+			when {
+				allOf {
+					buildingTag()
+					tag pattern: "mos-.*", comparator: "REGEXP"
+				}
+			}
+			matrix {
+				axes {
+					axis {
+						name 'ARCH'
+						values 'amd64', 'arm64'
+					}
+				}
+				agent { label "agent-${ARCH}" }
+				stages {
+					stage('build') {
+						steps {
+							sh """
+								cd ppc-morphos
+								docker buildx build \
+									--no-cache \
+									--provenance=false \
+									-t ${DOCKERHUB_REPO}:ppc-morphos-sdk \
+									-f Dockerfile.sdk .
+							"""
+						}
+					}
+				}
+			}
+		}
+		stage('ppc-morphos-gcc15') {
 			when {
 				allOf {
 					buildingTag()
@@ -353,31 +385,6 @@ pipeline {
 				}
 			}
 			stages {
-				stage('build-ppc-morphos-sdk-image') {
-					matrix {
-						axes {
-							axis {
-								name 'ARCH'
-								values 'amd64', 'arm64'
-							}
-						}
-						agent { label "agent-${ARCH}" }
-						stages {
-							stage('build') {
-								steps {
-									sh """
-										cd ppc-morphos
-										docker buildx build \
-											--no-cache \
-											--provenance=false \
-											-t ${DOCKERHUB_REPO}:ppc-morphos-sdk \
-											-f Dockerfile.sdk .
-									"""
-								}
-							}
-						}
-					}
-				}
 				stage('build-ppc-morphos-images') {
 					environment {
 						TAG_VERSION = "${TAG_NAME.replace('mos-', '')}"
@@ -388,10 +395,6 @@ pipeline {
 								name 'ARCH'
 								values 'amd64', 'arm64'
 							}
-							axis {
-								name 'GCC'
-								values '15', '11', '9'
-							}
 						}
 						agent { label "agent-${ARCH}" }
 						stages {
@@ -401,7 +404,7 @@ pipeline {
 								}
 								steps {
 									script {
-										buildAndPush_mos(GCC, ARCH)
+										buildAndPush_mos('15', ARCH)
 									}
 								}
 							}
@@ -422,12 +425,124 @@ pipeline {
 					agent { label "agent-amd64" }
 					steps {
 						script {
-							createAndPushManifests('mos', ['15', '11', '9'])
+							createAndPushManifests('mos', ['15'])
 						}
 					}
 				}
+
 			}
 		}
+		stage('ppc-morphos-gcc11') {
+			when {
+				allOf {
+					buildingTag()
+					tag pattern: "mos-.*", comparator: "REGEXP"
+				}
+			}
+			stages {
+				stage('build-ppc-morphos-images') {
+					environment {
+						TAG_VERSION = "${TAG_NAME.replace('mos-', '')}"
+					}
+					matrix {
+						axes {
+							axis {
+								name 'ARCH'
+								values 'amd64', 'arm64'
+							}
+						}
+						agent { label "agent-${ARCH}" }
+						stages {
+							stage('build') {
+								options {
+									timeout(time: 60, unit: 'MINUTES')
+								}
+								steps {
+									script {
+										buildAndPush_mos('11', ARCH)
+									}
+								}
+							}
+						}
+						post {
+							always {
+								sh """
+									docker logout
+								"""
+							}
+						}
+					}
+				}
+				stage('create-ppc-morphos-manifests') {
+					environment {
+						TAG_VERSION = "${TAG_NAME.replace('mos-', '')}"
+					}
+					agent { label "agent-amd64" }
+					steps {
+						script {
+							createAndPushManifests('mos', ['11'])
+						}
+					}
+				}
+
+			}
+		}
+		stage('ppc-morphos-gcc9') {
+			when {
+				allOf {
+					buildingTag()
+					tag pattern: "mos-.*", comparator: "REGEXP"
+				}
+			}
+			stages {
+				stage('build-ppc-morphos-images') {
+					environment {
+						TAG_VERSION = "${TAG_NAME.replace('mos-', '')}"
+					}
+					matrix {
+						axes {
+							axis {
+								name 'ARCH'
+								values 'amd64', 'arm64'
+							}
+						}
+						agent { label "agent-${ARCH}" }
+						stages {
+							stage('build') {
+								options {
+									timeout(time: 60, unit: 'MINUTES')
+								}
+								steps {
+									script {
+										buildAndPush_mos('9', ARCH)
+									}
+								}
+							}
+						}
+						post {
+							always {
+								sh """
+									docker logout
+								"""
+							}
+						}
+					}
+				}
+				stage('create-ppc-morphos-manifests') {
+					environment {
+						TAG_VERSION = "${TAG_NAME.replace('mos-', '')}"
+					}
+					agent { label "agent-amd64" }
+					steps {
+						script {
+							createAndPushManifests('mos', ['9'])
+						}
+					}
+				}
+
+			}
+		}
+
 		stage('m68k-amigaos') {
 			when {
 				allOf {
