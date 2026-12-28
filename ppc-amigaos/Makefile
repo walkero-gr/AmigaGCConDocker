@@ -7,10 +7,10 @@ ARCH=ppc-amigaos
 GCC?=11
 
 # Release version
-REL?=3.7.0
+REL?=3.8.0
 
 # GCC base image version to use
-BASE_VER?=1.9.2
+BASE_VER?=1.9.3
 
 REPO=walkero/amigagccondocker
 TAG=os4-gcc$(GCC)-$(REL)

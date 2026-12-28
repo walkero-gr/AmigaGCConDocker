@@ -59,12 +59,10 @@ RUN ln -sf ${APPC}/bin/ppc-amigaos-as /usr/bin/as && \
     ln -sf ${APPC}/bin/ppc-amigaos-g++ /usr/bin/g++ && \
     ln -sf ${APPC}/bin/ppc-amigaos-ranlib /usr/bin/ranlib
 
-COPY scripts/setup-user.sh /setup-user.sh
-COPY scripts/setup-tools.sh /setup-tools.sh
+COPY scripts/setup-tools.sh /scripts/setup-tools.sh
+COPY scripts/tools /scripts/tools
 
-RUN chmod +x /setup-user.sh /setup-tools.sh; \
-    bash /setup-user.sh && rm /setup-user.sh; \
-    bash /setup-tools.sh && rm /setup-tools.sh; \
+RUN chmod +x /scripts/* -R && bash /scripts/setup-tools.sh; \
     chown ${AMIDEV_USER_ID}:${AMIDEV_GROUP_ID} /opt /qt6-amiga -R
 
 WORKDIR /opt/code
