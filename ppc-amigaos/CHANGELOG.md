@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.8.0] - 2026-12-28
+
+### Updated
+
+- Updated npm to v26
+- Updated AmiSSL to v6.2
+- clib4 to v2.6
+
 ## [3.7.0] - 2026-11-22
 
 ### Added
