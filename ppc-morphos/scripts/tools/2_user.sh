@@ -2,23 +2,24 @@
 
 echo -e "${CCPINK}${CCBOLD}\n---> Create amidev user${CCEND}"
 existing_group=$(getent group "$AMIDEV_GROUP_ID" | cut -d: -f1);
-if [[ -n "$existing_group" ]]; then 
-	delgroup "$existing_group"
+if [[ -n "$existing_group" ]]; then
+  delgroup "$existing_group"
 fi
 
 existing_user=$(getent passwd "$AMIDEV_USER_ID" | cut -d: -f1);
-if [[ -n "$existing_user" ]]; then 
-	deluser "$existing_user"
+if [[ -n "$existing_user" ]]; then
+  deluser "$existing_user"
 fi
 
 addgroup --gid $AMIDEV_GROUP_ID amidev
 adduser --system --uid $AMIDEV_USER_ID \
-	--disabled-password \
-	--shell /bin/bash \
-	--gid $AMIDEV_GROUP_ID amidev \
-	--home /home/amidev
+  --disabled-password \
+  --gecos "" \
+  --shell /bin/bash \
+  --gid $AMIDEV_GROUP_ID amidev \
+  --home /home/amidev
 
-sed -i '/^amidev/s/!/*/' /etc/shadow; 
+sed -i '/^amidev/s/!/*/' /etc/shadow;
 
 BASHFILE=/home/amidev/.bashrc
 

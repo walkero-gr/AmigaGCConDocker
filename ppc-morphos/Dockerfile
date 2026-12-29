@@ -42,32 +42,11 @@ COPY --from=walkero/lha-on-docker /usr/bin/lha /usr/bin/lha
 COPY --from=gcc-base-image /gg /gg
 COPY --from=walkero/amigagccondocker:ppc-morphos-sdk /gg /gg
 
-COPY scripts/setup-user.sh /setup-user.sh
-COPY scripts/setup-tools.sh /setup-tools.sh
+COPY scripts/setup-tools.sh /scripts/setup-tools.sh
+COPY scripts/tools /scripts/tools
 
-RUN chmod +x /setup-user.sh /setup-tools.sh; \
-    bash /setup-user.sh && rm /setup-user.sh; \
-    bash /setup-tools.sh && rm /setup-tools.sh; \
+RUN chmod +x /scripts/* -R && bash /scripts/setup-tools.sh; \
     chown ${AMIDEV_USER_ID}:${AMIDEV_GROUP_ID} /opt /gg -R
 
 WORKDIR /opt/code
 
-
-
-
-
-# COPY scripts /scripts
-# RUN chmod +x /scripts/* -R; \
-#     /scripts/setup-user.sh ;\
-#     /scripts/setup-tools.sh ; \
-#     \
-#     /scripts/install-libs.sh; \
-#     rm -rf /scripts
-#
-# WORKDIR /opt/code
-#
-# # Set PATH on amidev user
-# USER amidev
-#
-# USER root
-# RUN chown ${AMIDEV_USER_ID}:${AMIDEV_GROUP_ID} /opt /gg -R
