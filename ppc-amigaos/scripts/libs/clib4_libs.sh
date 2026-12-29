@@ -125,7 +125,7 @@ echo -e "${CCPINK}${CCBOLD}\n---> Install clib4 libraries from DEB repository ${
 # 		dpkg -x ./libharfbuzz.deb ./
 
 echo -e "${CCPINK}${CCBOLD}\n---> Install clib4 ${CCEND}";
-  curl --retry 10 --retry-delay 10 --retry-all-errors -fsSL "https://clib4pkg.amigasoft.net/ubuntu/pool/main/clib4-v2.5_amd64.deb" -o ./clib4.deb && \
+  curl --retry 10 --retry-delay 10 --retry-all-errors -fsSL "https://clib4pkg.amigasoft.net/ubuntu/pool/main/clib4-v2.6_amd64.deb" -o ./clib4.deb && \
     dpkg -x ./clib4.deb ./ && \
     cp -r ./usr/ppc-amigaos/SDK/clib4/* ${SDK_PATH}/clib4/ && \
     rm -rf ./*.deb;
